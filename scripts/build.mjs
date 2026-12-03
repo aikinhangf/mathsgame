@@ -1,0 +1,3 @@
+import fs from 'node:fs';import {build} from 'esbuild';
+const result=await build({entryPoints:['game.js'],bundle:true,minify:true,format:'iife',target:['safari16','chrome100'],write:false,legalComments:'inline'});
+let html=fs.readFileSync('src/index.template.html','utf8');const font=fs.readFileSync('vendor/Rajdhani-Bold.ttf').toString('base64');html=html.replace("url('./vendor/Rajdhani-Bold.ttf')",`url('data:font/ttf;base64,${font}')`);html=html.replace('<script type="module" src="./game.js"></script>',()=>`<script>${result.outputFiles[0].text.replaceAll('</script','<\\/script')}</script>`);fs.writeFileSync('index.html',html);console.log(`Built self-contained index.html (${(Buffer.byteLength(html)/1024).toFixed(0)} KB); no runtime network dependencies.`);
