@@ -1,0 +1,5 @@
+Chromium: real 3D loaded; atlas/empty review, keyboard, boundary clamp, touchscreen tap, swipe handler, pause/resume passed.
+Chromium: three actual gate collisions, error freeze/explanation, heart depletion, result analysis and wrong records passed.
+Chromium: 10 real correct collisions, 100 points each, fifth/tenth combo bonuses, practice completion, unlock selection, best score persistence and restart passed.
+Chromium: iPad 1024×768 layout, no horizontal overflow, portrait pause and landscape resume passed.
+WebKit: iPad-like touch context, real WebGL 3D, left screen tap, right control and pause passed.
